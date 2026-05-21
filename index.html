@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Para Você ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+
+      background:
+      linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+      url('foto.jpg');
+
+      background-size:cover;
+      background-position:center;
+      background-repeat:no-repeat;
+      background-attachment:fixed;
+
+      overflow-x:hidden;
+      color:white;
+    }
+
+    .particles{
+      position:fixed;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:-1;
+    }
+
+    .heart{
+      position:absolute;
+      color:rgba(255,255,255,0.2);
+      font-size:20px;
+      animation:float 10s linear infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) scale(0);
+      }
+
+      100%{
+        transform:translateY(-10vh) scale(1);
+      }
+    }
+
+    .container{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:1100px;
+
+      backdrop-filter:blur(18px);
+
+      background:rgba(255,255,255,0.08);
+
+      border:1px solid rgba(255,255,255,0.15);
+
+      border-radius:30px;
+
+      padding:50px;
+
+      box-shadow:0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    .hero{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      margin-bottom:20px;
+      animation:fade 1s ease;
+    }
+
+    .hero p{
+      font-size:1.2rem;
+      opacity:0.95;
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    @keyframes fade{
+
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    .time-together{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .time-box{
+      width:140px;
+      height:140px;
+
+      background:rgba(255,255,255,0.12);
+
+      border-radius:20px;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+
+      transition:0.4s;
+    }
+
+    .time-box:hover{
+      transform:translateY(-10px) scale(1.05);
+
+      background:rgba(255,255,255,0.2);
+    }
+
+    .time-box h2{
+      font-size:2.3rem;
+    }
+
+    .time-box span{
+      margin-top:10px;
+      opacity:0.8;
+    }
+
+    .section-title{
+      margin:80px 0 40px;
+      text-align:center;
+      font-size:2.5rem;
+    }
+
+    .reasons{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .reason-card{
+
+      background:rgba(255,255,255,0.08);
+
+      padding:30px;
+
+      border-radius:20px;
+
+      transition:0.4s;
+
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .reason-card:hover{
+      transform:translateY(-10px);
+
+      background:rgba(255,255,255,0.15);
+    }
+
+    .reason-card h3{
+      margin-bottom:15px;
+      font-size:1.3rem;
+    }
+
+    .letter{
+
+      margin-top:70px;
+
+      padding:40px;
+
+      background:rgba(255,255,255,0.08);
+
+      border-radius:25px;
+
+      line-height:2;
+
+      font-size:1.1rem;
+
+      text-align:center;
+    }
+
+    .button-area{
+      margin-top:50px;
+      text-align:center;
+    }
+
+    .love-btn{
+
+      padding:18px 40px;
+
+      border:none;
+
+      border-radius:50px;
+
+      font-size:1rem;
+
+      font-weight:600;
+
+      cursor:pointer;
+
+      background:white;
+
+      color:#ff2d75;
+
+      transition:0.4s;
+    }
+
+    .love-btn:hover{
+      transform:scale(1.08);
+
+      box-shadow:0 0 25px rgba(255,255,255,0.5);
+    }
+
+    .hidden-message{
+      margin-top:30px;
+      display:none;
+      font-size:1.3rem;
+      animation:fade 1s ease;
+    }
+
+    /* GALERIA */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .photo-card{
+      position:relative;
+      height:320px;
+      border-radius:25px;
+      overflow:hidden;
+      cursor:pointer;
+      transition:0.5s;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+    }
+
+    .photo-card:hover{
+      transform:translateY(-10px) scale(1.02);
+      box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    }
+
+    .photo-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .photo-card:hover img{
+      transform:scale(1.08);
+    }
+
+    .photo-overlay{
+      position:absolute;
+      bottom:0;
+      left:0;
+      width:100%;
+      padding:25px;
+      background:linear-gradient(transparent, rgba(0,0,0,0.85));
+    }
+
+    .photo-overlay h3{
+      margin-bottom:8px;
+    }
+
+    .photo-overlay p{
+      font-size:0.95rem;
+      opacity:0.85;
+    }
+
+    .add-more{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(10px);
+    }
+
+    .add-more h2{
+      font-size:5rem;
+      margin-bottom:10px;
+    }
+
+    .add-more p{
+      opacity:0.8;
+    }
+
+    footer{
+      margin-top:80px;
+      text-align:center;
+      opacity:0.7;
+      font-size:0.9rem;
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:2.5rem;
+      }
+
+      .card{
+        padding:30px 20px;
+      }
+
+      .time-box{
+        width:120px;
+        height:120px;
+      }
+
+    }
+.hidden{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.photo-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+
+  background:linear-gradient(
+    180deg,
+    transparent,
+    rgba(255,255,255,0.08)
+  );
+
+  opacity:0;
+  transition:0.5s;
+}
+
+.photo-card:hover::before{
+  opacity:1;
+}
+
+.click-heart{
+  position:fixed;
+  pointer-events:none;
+  animation:clickHeart 2s linear forwards;
+  z-index:9999;
+}
+
+@keyframes clickHeart{
+
+  0%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+
+  100%{
+    opacity:0;
+    transform:translateY(-120px) scale(2);
+  }
+
+}
+  
+  </style>
+
+</head>
+
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+
+    <div class="card">
+
+      <section class="hero">
+
+        <h1>Você é Diferente ❤️</h1>
+
+        <p>
+          Fiz esse site porque palavras às vezes não conseguem mostrar
+          o quanto você se tornou importante pra mim.
+          Cada conversa, cada risada e cada momento com você
+          fazem meu dia ficar melhor.
+        </p>
+
+        <div class="time-together">
+
+          <div class="time-box">
+            <h2 id="days">0</h2>
+            <span>Dias</span>
+          </div>
+
+          <div class="time-box">
+            <h2 id="hours">0</h2>
+            <span>Horas</span>
+          </div>
+
+          <div class="time-box">
+            <h2 id="minutes">0</h2>
+            <span>Minutos</span>
+          </div>
+
+          <div class="time-box">
+            <h2 id="seconds">0</h2>
+            <span>Segundos</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <h2 class="section-title">
+        Motivos Que Me Fazem Gostar de Você ❤️
+      </h2>
+
+      <section class="reasons">
+
+        <div class="reason-card">
+          <h3>Seu Sorriso</h3>
+
+          <p>
+            Tem algo no seu sorriso que muda completamente meu humor.
+          </p>
+        </div>
+
+        <div class="reason-card">
+          <h3>Seu Jeito</h3>
+
+          <p>
+            Você consegue ser incrível até nas pequenas coisas.
+          </p>
+        </div>
+
+        <div class="reason-card">
+          <h3>Nossa Conexão</h3>
+
+          <p>
+            Conversar com você parece algo leve e especial.
+          </p>
+        </div>
+
+        <div class="reason-card">
+          <h3>Seu Olhar</h3>
+
+          <p>
+            Seu olhar consegue me deixar completamente sem reação.
+          </p>
+        </div>
+
+      </section>
+
+      <section class="letter">
+
+        <h2 style="margin-bottom:20px;">
+          Uma Carta Pra Você 💌
+        </h2>
+
+        <p>
+
+          Talvez eu não seja perfeito demonstrando tudo o que sinto,
+          mas queria que você soubesse que você realmente se tornou
+          alguém muito especial pra mim.
+
+          <br><br>
+
+          Eu gosto da forma como você aparece nos meus pensamentos
+          durante o dia, gosto da sensação boa que você me traz,
+          e principalmente da paz que sinto quando conversamos.
+
+          <br><br>
+
+          Esse site é só uma pequena forma de mostrar
+          que você vale meu tempo, minha dedicação
+          e meus sentimentos.
+
+        </p>
+
+      </section>
+
+      <div class="button-area">
+
+        <button class="love-btn" onclick="showMessage()">
+          Clique Aqui ❤️
+        </button>
+
+        <div class="hidden-message" id="message">
+          Você é uma das melhores coisas que aconteceram na minha vida ✨
+        </div>
+
+        <br><br>
+
+<button class="love-btn" onclick="toggleMusic()">
+  Música 🎵
+</button>
+
+<audio id="music" loop>
+  <source src="sagaz - uma pequena terráquea [tuaujuBvUxA].mp3" type="audio/mpeg">
+</audio>
+      </div>
+
+      <!-- GALERIA -->
+
+      <h2 class="section-title">
+        Nossos Momentos 📸
+      </h2>
+
+      <input type="file" id="photoInput" accept="image/*" style="display:none;">
+
+       <section class="gallery" id="gallery">
+
+        <div class="photo-card">
+
+          <img src="BEIJO.jpeg" alt="">
+
+          <div class="photo-overlay">
+
+            <h3>Nosso Primeiro Momento</h3>
+
+            <p>
+              Uma memória especial ❤️
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="photo-card">
+
+          <img src="sorriso.jpeg" alt="">
+
+          <div class="photo-overlay">
+
+            <h3>Risadas</h3>
+
+            <p>
+              Momentos que quero guardar pra sempre ✨
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="photo-card">
+
+          <img src="nos.jpeg" alt="">
+
+          <div class="photo-overlay">
+
+            <h3>Nós</h3>
+
+            <p>
+              Cada instante ao seu lado vale a pena 💖
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="photo-card add-more" onclick="document.getElementById('photoInput').click()" style="cursor:pointer;">
+
+          <div>
+
+            <h2>+</h2>
+
+            <p>
+              Muitos momentos ainda virão...
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <footer>
+        Feito com carinho especialmente para Karina ❤️
+      </footer>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // DATA DA PRIMEIRA CONVERSA
+
+    const startDate = new Date("2026-04-24T19:23:00");
+
+    function updateCounter(){
+
+      const now = new Date();
+
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").innerText = days;
+
+      document.getElementById("hours").innerText = hours;
+
+      document.getElementById("minutes").innerText = minutes;
+
+      document.getElementById("seconds").innerText = seconds;
+
+    }
+
+    setInterval(updateCounter,1000);
+
+    updateCounter();
+
+    // MENSAGEM
+
+    function showMessage(){
+
+      const message = document.getElementById("message");
+
+      if(message.style.display === "block"){
+
+        message.style.display = "none";
+
+      }else{
+
+        message.style.display = "block";
+
+      }
+
+    }
+
+    // CORAÇÕES FLUTUANDO
+
+    const particles = document.getElementById("particles");
+
+    for(let i = 0; i < 40; i++){
+
+      const heart = document.createElement("div");
+
+      heart.classList.add("heart");
+
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+
+      heart.style.animationDuration = Math.random() * 10 + 5 + "s";
+
+      heart.style.opacity = Math.random();
+
+      particles.appendChild(heart);
+
+    }
+const observer =
+new IntersectionObserver((entries)=>{
+
+  entries.forEach(entry=>{
+
+    if(entry.isIntersecting){
+
+      entry.target.classList.add("show");
+
+    }
+
+  });
+
+});
+
+document
+.querySelectorAll(".hidden")
+.forEach((el)=>{
+
+  observer.observe(el);
+
+});
+
+document.addEventListener("click",(e)=>{
+
+  const heart =
+  document.createElement("div");
+
+  heart.innerHTML = "❤️";
+
+  heart.classList.add("click-heart");
+
+  heart.style.left = e.clientX + "px";
+
+  heart.style.top = e.clientY + "px";
+
+  heart.style.fontSize =
+  Math.random() * 20 + 15 + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+
+    heart.remove();
+
+  },2000);
+
+});
+
+const messages = [
+
+  "Você é minha parte favorita dos dias ❤️",
+
+  "Seu sorriso virou meu lugar seguro ✨",
+
+  "Tudo fica mais leve quando estou com você 💖",
+
+  "Você apareceu e bagunçou meu coração do jeito certo 🥹",
+
+  "Ainda bem que o destino cruzou nossos caminhos ❤️"
+
+];
+
+function showMessage(){
+
+  const message =
+  document.getElementById("message");
+
+  const random =
+  messages[Math.floor(Math.random() * messages.length)];
+
+  message.innerText = random;
+
+  message.style.display = "block";
+
+}
+
+const music =
+document.getElementById("music");
+
+function toggleMusic(){
+
+  if(music.paused){
+
+    music.play();
+
+  }else{
+
+    music.pause();
+
+  }
+
+}
+  </script>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL,
+  listAll
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBwBwemNu9qTDyuHU61Ni-vbMXdVBpOpXE",
+  authDomain: "karina-max.firebaseapp.com",
+  projectId: "karina-max",
+  storageBucket: "karina-max.firebasestorage.app",
+  messagingSenderId: "49892636823",
+  appId: "1:49892636823:web:61fecd903c94228aced1d2"
+};
+
+const app = initializeApp(firebaseConfig);
+const storage = getStorage(app);
+
+// 🔥 IMPORTANTE: sem DOMContentLoaded
+const input = document.getElementById("photoInput");
+const gallery = document.getElementById("gallery");
+
+if (!input) {
+  console.error("❌ photoInput não encontrado");
+}
+
+if (!gallery) {
+  console.error("❌ gallery não encontrado");
+}
+
+input.addEventListener("change", async (e) => {
+
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const fileRef = ref(storage, "fotos/" + Date.now() + "_" + file.name);
+
+  try {
+
+    await uploadBytes(fileRef, file);
+
+    const url = await getDownloadURL(fileRef);
+
+    const div = document.createElement("div");
+    div.className = "photo-card";
+
+    div.innerHTML = `
+      <img src="${url}">
+      <div class="photo-overlay">
+        <h3>Nosso momento ❤️</h3>
+      </div>
+    `;
+
+    gallery.appendChild(div);
+
+  } catch (err) {
+    console.error(err);
+    alert("Erro no upload 😢");
+  }
+
+});
+function createPhoto(url){
+
+  const div =
+  document.createElement("div");
+
+  div.className = "photo-card";
+
+  div.innerHTML = `
+
+    <img src="${url}">
+
+    <div class="photo-overlay">
+
+      <h3>Nosso momento ❤️</h3>
+
+      <p>
+        Mais uma memória especial ✨
+      </p>
+
+    </div>
+
+  `;
+
+  gallery.insertBefore(
+    div,
+    document.querySelector(".add-more")
+  );
+
+}
+
+async function loadPhotos(){
+
+  const folderRef =
+  ref(storage,"fotos");
+
+  try{
+
+    const result =
+    await listAll(folderRef);
+
+    for(const item of result.items){
+
+      const url =
+      await getDownloadURL(item);
+
+      createPhoto(url);
+
+    }
+
+  }catch(err){
+
+    console.error(err);
+
+  }
+
+}
+
+loadPhotos();
+</script>
+
+</body>
+
+</html>
